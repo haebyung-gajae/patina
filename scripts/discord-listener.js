@@ -105,7 +105,7 @@ Respond concisely in Korean. Do NOT use any tools that require user interaction.
   writeFileSync(tmpFile, assembledPrompt);
 
   return new Promise((resolve, reject) => {
-    const cmd = `flock -n ${LOCK_FILE} timeout 15m sh -c 'cat "${tmpFile}" | claude -p --dangerously-skip-permissions --allowedTools "Read,Write,Edit,Glob,Grep,Bash" --model sonnet'`;
+    const cmd = `flock -n ${LOCK_FILE} timeout 15m sh -c 'cat "${tmpFile}" | claude -p --dangerously-skip-permissions --allowedTools "Read,Write,Edit,Glob,Grep,Bash" --model sonnet --output-format text'`;
 
     exec(cmd, {
       cwd: REPO_DIR,
